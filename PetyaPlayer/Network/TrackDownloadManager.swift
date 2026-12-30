@@ -10,7 +10,7 @@ public final class TrackDownloadManager: NSObject, ObservableObject {
     private var activeTaskMap: [Int: (taskId: String, title: String, artist: String, ext: String)] = [:]
     private var lastEmitTime: [String: TimeInterval] = [:]
 
-    public static var musicDirectory: URL {
+    public nonisolated static var musicDirectory: URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let dir = docs.appendingPathComponent("Music", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

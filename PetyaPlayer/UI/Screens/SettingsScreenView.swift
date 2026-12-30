@@ -20,7 +20,7 @@ struct SettingsScreenView: View {
                         PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                             Label("Галерея", systemImage: "photo.on.rectangle")
                                 .font(DotDeckTypography.labelLarge).foregroundColor(colors.onAccent)
-                                .frame(maxWidth: .infinity, height: 44)
+                                .frame(maxWidth: .infinity).frame(height: 44)
                                 .background(colors.accent).clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .onChange(of: selectedPhotoItem) { newItem in
@@ -35,7 +35,7 @@ struct SettingsScreenView: View {
                         Button { viewModel.applySampleWallpaper() } label: {
                             Label("Встроенные", systemImage: "photo.on.rectangle.angled")
                                 .font(DotDeckTypography.labelLarge).foregroundColor(colors.textPrimary)
-                                .frame(maxWidth: .infinity, height: 44)
+                                .frame(maxWidth: .infinity).frame(height: 44)
                                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
                         }.buttonStyle(.plain)
                     }
@@ -43,7 +43,7 @@ struct SettingsScreenView: View {
                     Button { viewModel.resetWallpaper() } label: {
                         Label("Чистый чёрный #0A0A0A", systemImage: "moon.fill")
                             .font(DotDeckTypography.labelLarge).foregroundColor(colors.textSecondary)
-                            .frame(maxWidth: .infinity, height: 42)
+                            .frame(maxWidth: .infinity).frame(height: 42)
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
                     }.buttonStyle(.plain)
 
@@ -114,19 +114,19 @@ struct SettingsScreenView: View {
                         Button { viewModel.isEqualizerSheetOpen = true } label: {
                             Label(viewModel.eqState.enabled ? "EQ: ВКЛ" : "Эквалайзер", systemImage: "waveform.path.ecg")
                                 .font(DotDeckTypography.labelLarge).foregroundColor(colors.onAccent)
-                                .frame(maxWidth: .infinity, height: 44).background(colors.accent).clipShape(RoundedRectangle(cornerRadius: 12))
+                                .frame(maxWidth: .infinity).frame(height: 44).background(colors.accent).clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         Button { viewModel.startBatchCoverSearch() } label: {
                             Label(viewModel.batchCover.isRunning ? "Идёт..." : "Все обложки", systemImage: "photo")
                                 .font(DotDeckTypography.labelLarge).foregroundColor(colors.textPrimary)
-                                .frame(maxWidth: .infinity, height: 44)
+                                .frame(maxWidth: .infinity).frame(height: 44)
                                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.accent.opacity(0.6), lineWidth: 1))
                         }.disabled(viewModel.batchCover.isRunning)
                     }
                     Button { viewModel.isStatsSheetOpen = true } label: {
                         Label("Сводка и локальная статистика", systemImage: "chart.bar")
                             .font(DotDeckTypography.labelLarge).foregroundColor(colors.textPrimary)
-                            .frame(maxWidth: .infinity, height: 44)
+                            .frame(maxWidth: .infinity).frame(height: 44)
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
                     }.buttonStyle(.plain)
                 }

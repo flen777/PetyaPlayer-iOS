@@ -59,13 +59,13 @@ struct BatchCoverConfirmDialog: View {
                     Button("Пропустить", action: onSkip)
                         .font(DotDeckTypography.labelLarge)
                         .foregroundColor(colors.textPrimary)
-                        .frame(maxWidth: .infinity, height: 46)
+                        .frame(maxWidth: .infinity).frame(height: 46)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
 
                     Button("Поставить", action: onConfirmApply)
                         .font(DotDeckTypography.labelLarge)
                         .foregroundColor(colors.onAccent)
-                        .frame(maxWidth: .infinity, height: 46)
+                        .frame(maxWidth: .infinity).frame(height: 46)
                         .background(colors.accent)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }

@@ -46,7 +46,7 @@ public struct DownloaderState: Equatable {
 
 @MainActor
 public final class DotDeckViewModel: ObservableObject {
-    public let container: AppContainer
+    let container: AppContainer
 
     @Published public var selectedTab: AppTab = .library
     @Published public var tracks: [Track] = []
@@ -83,7 +83,7 @@ public final class DotDeckViewModel: ObservableObject {
     private var batchContinuation: CheckedContinuation<Bool, Never>?
     private var cancellables = Set<AnyCancellable>()
 
-    public init(container: AppContainer) {
+    init(container: AppContainer) {
         self.container = container
         self.sortMode = container.themePreferences.loadTrackSortMode()
         self.groupByLetter = container.themePreferences.loadGroupByLetter()

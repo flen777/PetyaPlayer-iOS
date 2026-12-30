@@ -70,21 +70,22 @@ struct CoverArtPickerDialog: View {
                     if state.isLoading || state.isApplying {
                         VStack(spacing: 12) {
                             ProgressView().tint(colors.accent)
-                            Text(state.isApplying ? "Скачивание и запись в ID3-теги..." : "Поиск обложек...")
+                            let statusText: String = state.isApplying ? "Скачивание и запись в ID3-теги..." : "Поиск обложек..."
+                            Text(statusText)
                                 .font(DotDeckTypography.bodyMedium)
                                 .foregroundColor(colors.textSecondary)
                         }
-                        .frame(maxWidth: .infinity, height: 320)
+                        .frame(maxWidth: .infinity).frame(height: 320)
                     } else if let error = state.error {
                         Text(error)
                             .font(DotDeckTypography.bodyMedium)
                             .foregroundColor(colors.accent)
-                            .frame(maxWidth: .infinity, height: 320)
+                            .frame(maxWidth: .infinity).frame(height: 320)
                     } else if state.results.isEmpty {
                         Text("Ничего не найдено. Измените запрос.")
                             .font(DotDeckTypography.bodyMedium)
                             .foregroundColor(colors.textSecondary)
-                            .frame(maxWidth: .infinity, height: 320)
+                            .frame(maxWidth: .infinity).frame(height: 320)
                     } else if let candidate = pendingCover {
                         VStack(spacing: 12) {
                             AsyncImage(url: URL(string: candidate.highResUrl)) { phase in
@@ -109,7 +110,7 @@ struct CoverArtPickerDialog: View {
                                 Button("Назад") { pendingCover = nil }
                                     .font(DotDeckTypography.labelLarge)
                                     .foregroundColor(colors.textPrimary)
-                                    .frame(maxWidth: .infinity, height: 44)
+                                    .frame(maxWidth: .infinity).frame(height: 44)
                                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
 
                                 Button("Поставить") {
@@ -118,12 +119,12 @@ struct CoverArtPickerDialog: View {
                                 }
                                 .font(DotDeckTypography.labelLarge)
                                 .foregroundColor(colors.onAccent)
-                                .frame(maxWidth: .infinity, height: 44)
+                                .frame(maxWidth: .infinity).frame(height: 44)
                                 .background(colors.accent)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
                         }
-                        .frame(maxWidth: .infinity, height: 320)
+                        .frame(maxWidth: .infinity).frame(height: 320)
                     } else {
                         ScrollView {
                             LazyVGrid(columns: columns, spacing: 8) {

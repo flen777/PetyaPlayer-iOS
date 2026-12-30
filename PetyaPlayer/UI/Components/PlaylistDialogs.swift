@@ -37,7 +37,7 @@ struct CreatePlaylistDialog: View {
                     Button("Отмена", action: onDismiss)
                         .font(DotDeckTypography.labelLarge)
                         .foregroundColor(colors.textPrimary)
-                        .frame(maxWidth: .infinity, height: 44)
+                        .frame(maxWidth: .infinity).frame(height: 44)
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(colors.borderSubtle, lineWidth: 1))
 
                     Button(confirmLabel) {
@@ -46,7 +46,7 @@ struct CreatePlaylistDialog: View {
                     }
                     .font(DotDeckTypography.labelLarge)
                     .foregroundColor(colors.onAccent)
-                    .frame(maxWidth: .infinity, height: 44)
+                    .frame(maxWidth: .infinity).frame(height: 44)
                     .background(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? colors.borderSubtle : colors.accent)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

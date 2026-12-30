@@ -9,9 +9,9 @@ import WidgetKit
 public final class ThemeManager: ObservableObject {
     public static let sampleWallpaperUri = "sample://default"
     private static let wallpaperFilename = "custom_wallpaper.jpg"
-    private static let defaultAccent = 0xFFFF3B30
-    private static let defaultDominant = 0xFF1A1A1A
-    private static let defaultMuted = 0xFF8C8C8C
+    private nonisolated static let defaultAccent = 0xFFFF3B30
+    private nonisolated static let defaultDominant = 0xFF1A1A1A
+    private nonisolated static let defaultMuted = 0xFF8C8C8C
 
     @Published public private(set) var settings: AppearanceSettings
     @Published public private(set) var colors: DotDeckColors
@@ -45,7 +45,7 @@ public final class ThemeManager: ObservableObject {
         lastAnalyzedCoverKey = key
         Task.detached(priority: .utility) { [weak self] in
             let extracted = Self.extractPalette(from: url)
-            await MainActor.run {
+            await MainActor.run { [weak self] in
                 guard let self = self else { return }
                 self.coverDominant = extracted.dominant
                 self.coverVibrant = extracted.vibrant
@@ -121,7 +121,7 @@ public final class ThemeManager: ObservableObject {
         let fileURL = URL(fileURLWithPath: cleanPath)
         Task.detached(priority: .utility) { [weak self] in
             let extracted = Self.extractPalette(from: fileURL)
-            await MainActor.run {
+            await MainActor.run { [weak self] in
                 guard let self = self else { return }
                 self.wallpaperDominant = extracted.dominant
                 self.wallpaperVibrant = extracted.vibrant
@@ -180,7 +180,7 @@ public final class ThemeManager: ObservableObject {
 
     private struct ExtractedPalette { let dominant: Int; let vibrant: Int; let muted: Int }
 
-    private static func extractPalette(from url: URL?) -> ExtractedPalette {
+    private nonisolated static func extractPalette(from url: URL?) -> ExtractedPalette {
         guard let url = url,
               let data = try? Data(contentsOf: URL(fileURLWithPath: url.path)),
               let uiImage = UIImage(data: data),
@@ -212,14 +212,14 @@ public final class ThemeManager: ObservableObject {
         return ExtractedPalette(dominant: dominant, vibrant: boostReadabilityOnDark(vibrantRaw), muted: muted)
     }
 
-    private static func boostReadabilityOnDark(_ argb: Int) -> Int {
+    private nonisolated static func boostReadabilityOnDark(_ argb: Int) -> Int {
         var hsv = argb.toHSV()
         if hsv.brightness < 0.62 { hsv.brightness = 0.72 }
         if hsv.saturation >= 0.08 && hsv.saturation <= 0.45 { hsv.saturation = 0.65 }
         return Int.fromHSV(hue: hsv.hue, saturation: hsv.saturation, brightness: hsv.brightness)
     }
 
-    private static func downscaleImage(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
+    private nonisolated static func downscaleImage(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
         let maxSide = max(image.size.width, image.size.height)
         guard maxSide > maxDimension else { return image }
         let ratio = maxDimension / maxSide

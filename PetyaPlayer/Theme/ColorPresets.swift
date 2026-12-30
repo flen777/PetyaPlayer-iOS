@@ -54,7 +54,7 @@ public extension Int {
     }
 
     static func blendARGB(_ from: Int, _ to: Int, ratio: Double) -> Int {
-        let t = max(0, min(1, ratio))
+        let t = Swift.max(0, Swift.min(1, ratio))
         let inv = 1.0 - t
         let a = Int(Double((from >> 24) & 0xFF) * inv + Double((to >> 24) & 0xFF) * t)
         let r = Int(Double((from >> 16) & 0xFF) * inv + Double((to >> 16) & 0xFF) * t)
@@ -65,9 +65,9 @@ public extension Int {
 
     static func fromHSV(hue: Double, saturation: Double, brightness: Double) -> Int {
         let uiColor = UIColor(
-            hue: max(0, min(1, hue / 360.0)),
-            saturation: max(0, min(1, saturation)),
-            brightness: max(0, min(1, brightness)),
+            hue: Swift.max(0, Swift.min(1, hue / 360.0)),
+            saturation: Swift.max(0, Swift.min(1, saturation)),
+            brightness: Swift.max(0, Swift.min(1, brightness)),
             alpha: 1.0
         )
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
