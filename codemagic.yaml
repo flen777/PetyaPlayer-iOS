@@ -1,0 +1,33 @@
+workflows:
+  ios-unsigned:
+    name: Build PetyaPlayer iOS (.ipa)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Resolve Swift packages
+        script: xcodebuild -project PetyaPlayer.xcodeproj -scheme PetyaPlayer -resolvePackageDependencies
+      - name: Build unsigned Release app
+        script: |
+          xcodebuild \
+            -project PetyaPlayer.xcodeproj \
+            -scheme PetyaPlayer \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+      - name: Package .ipa
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/PetyaPlayer.app Payload/
+          zip -r PetyaPlayer-unsigned.ipa Payload
+    artifacts:
+      - PetyaPlayer-unsigned.ipa
