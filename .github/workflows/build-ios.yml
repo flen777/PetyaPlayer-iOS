@@ -1,0 +1,48 @@
+name: Build PetyaPlayer iOS (.ipa)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift packages
+        run: xcodebuild -project PetyaPlayer.xcodeproj -scheme PetyaPlayer -resolvePackageDependencies
+
+      - name: Build unsigned Release app
+        run: |
+          xcodebuild \
+            -project PetyaPlayer.xcodeproj \
+            -scheme PetyaPlayer \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/PetyaPlayer.app Payload/
+          zip -r PetyaPlayer-unsigned.ipa Payload
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PetyaPlayer-iOS-IPA
+          path: PetyaPlayer-unsigned.ipa
